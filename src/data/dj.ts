@@ -8,13 +8,13 @@ const asset = (path: string) => `${base}${path.replace(/^\//, '')}`;
 
 export const dj = {
   brand: 'DJ ÑANKY',
-  tagline: 'DJ · Sonido · Eventos que se sienten',
+  tagline: 'DJ · Sonido · eventos en general',
   heroEyebrow: 'Fiestas · Cumpleaños · Eventos en vivo',
   heroTitle: 'DJ Ñanky',
   heroLead:
-    'Armo la noche completa: sonido potente, luces que acompañan y una pista que no se cae. Desde el primer brindis hasta el último tema.',
+    'amplificación e iluminación profesional, pantalla led, máquina de humo, data shows, chispas frías cañón de espuma, cámara 360, robot led, carpas para matrimonios, banquetería, fotógrafos, animadores, djs en vivo, show infantiles, bandas rancheras, tropicales, conjuntos folclóricos y solistas en vivo, juegos inflables, o lo que usted necesita para el desarrollo de su evento de la mejor manera',
   ctaPrimary: 'Cotiza tu evento',
-  ctaSecondary: 'Mira cómo suena',
+  ctaSecondary: 'observe cómo funciona',
   aboutLabel: 'Un gusto',
   aboutName: 'Ñanky',
   aboutBio: [
@@ -27,55 +27,55 @@ export const dj = {
     { value: '360°', label: 'sonido + luces' },
   ],
   gearLabel: 'Lo que llevo',
-  gearTitle: 'Mi equipo',
+  gearTitle: 'mi equipo básico en promoción',
   gear: [
     {
-      name: 'Controladora Pioneer',
+      name: 'Dj y animador en vivo',
       description:
-        'Mezcla en vivo con precisión: transiciones limpias y control total de la energía de la pista.',
+        'con mezclas claras Y precisas con una habilidad extraordinaria En pasar de un estilo a otro estilo musical y una animación Al rojo vivo, capaz de motivar hasta el más aburrido de la fiesta',
     },
     {
-      name: 'PA + monitores',
+      name: 'amplificación profesional',
       description:
-        'Sonido claro y potente para que se sienta en la pista y se pueda conversar fuera de ella.',
+        'sonido claro y envolvente con sub bajos incluidos capacidad para 300 personas sin problema,',
     },
     {
       name: 'Truss e iluminación',
       description:
-        'Luces y estructura para que el escenario se vea de evento, no de ensayo improvisado.',
+        'cabezas móviles, luces de Gran potencia focos led que iluminan todo el entorno y pista de baile de la fiesta con humo y rayos lacer',
     },
   ],
   galleryLabel: 'En vivo',
-  galleryTitle: 'Así se ve una noche',
+  galleryTitle: 'Así se ve una fiesta',
   galleryLead:
-    'Montajes reales: pool parties, escenarios al atardecer, fiestas y cierres de pista. El material crudo; la presentación, premium.',
+    'diferentes servicios para diferentes estilos de eventos y fiestas en general',
   gallery: [
     {
-      title: 'Booth al sol',
+      title: 'eventos en piscina',
       act: 'sunset',
       src: asset('media/gallery/pool-set.jpg'),
       span: 2,
     },
     {
-      title: 'Montaje al dusk',
+      title: 'fiesta de espuma',
       act: 'villa',
       src: asset('media/gallery/setup-dusk.jpg'),
       span: 1,
     },
     {
-      title: 'Truss & luces',
+      title: 'eventos de plazas ferias y más',
       act: 'villa',
       src: asset('media/gallery/truss.jpg'),
       span: 1,
     },
     {
-      title: 'Escenario de noche',
+      title: 'para trabajar con instituciones en general',
       act: 'afterhours',
       src: asset('media/gallery/night-stage.jpg'),
       span: 1,
     },
     {
-      title: 'Show en vivo',
+      title: 'amplificación para bandas en vivo',
       act: 'afterhours',
       src: asset('media/gallery/live-band.jpg'),
       span: 1,
@@ -125,15 +125,15 @@ export const dj = {
     },
   ],
   contactLabel: '¿Hablamos?',
-  contactTitle: 'Cuéntame de tu evento',
+  contactTitle: 'Cuéntame de su evento',
   contactLead:
-    'Fecha, lugar y vibe. Te respondo para armar la cotización sin compromiso.',
-  email: 'djnanky@evento.cl',
+    'cuál es su nombre Qué tipo de celebración será, en qué fecha va a realizar su evento y en qué lugar',
+  email: 'dj09nanky8@gmail.com',
   whatsappLabel: 'Háblame',
   whatsappUrl: 'https://wa.me/56900000000',
   socials: {
-    instagram: '#',
-    mixes: '#noches',
+    instagram: 'https://www.instagram.com/dj09nanky8',
+    mixes: 'https://www.instagram.com/djnankymix',
   },
   tracks: [
     'Warm-up suave',
