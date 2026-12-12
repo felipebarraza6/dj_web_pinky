@@ -11,7 +11,7 @@ import { dj } from '../data/dj';
     {
       dj.gallery.map((shot, i) => (
         <article
-          class={`gallery__card reveal gallery__card--span-${shot.span}`}
+          class={`gallery__card reveal gallery__card--span-${shot.span}${shot.video ? ' gallery__card--video' : ''}`}
           style={`--i:${i}`}
         >
           {shot.video ? (
@@ -79,6 +79,20 @@ import { dj } from '../data/dj';
   .gallery__card:hover .gallery__img {
     transform: scale(1.08);
     filter: saturate(1.12) contrast(1.06) brightness(1);
+  }
+
+  /* Tarjeta con video: adopta la proporción 16:9 del video y lo muestra completo, sin recorte. */
+  .gallery__card--video {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    align-self: start;
+    background: var(--bg, #1a0f14);
+  }
+
+  .gallery__card--video .gallery__img,
+  .gallery__card--video:hover .gallery__img {
+    object-fit: contain;
+    transform: none;
   }
 
   .gallery__shade {
