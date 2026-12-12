@@ -11,7 +11,12 @@ const asset = (path: string) =>
 
 export const dj = {
   ...content,
-  gallery: content.gallery.map((item) => ({ ...item, src: asset(item.src) })),
+  gallery: content.gallery.map((item) => ({
+    ...item,
+    src: asset(item.src),
+    video: 'video' in item && item.video ? asset(item.video as string) : undefined,
+    poster: 'poster' in item && item.poster ? asset(item.poster as string) : undefined,
+  })),
   videos: content.videos.map((item) => ({
     ...item,
     src: asset(item.src),

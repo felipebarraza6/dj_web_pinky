@@ -14,13 +14,27 @@ import { dj } from '../data/dj';
           class={`gallery__card reveal gallery__card--span-${shot.span}`}
           style={`--i:${i}`}
         >
-          <img
-            class="gallery__img"
-            src={shot.src}
-            alt={shot.title}
-            loading="lazy"
-            decoding="async"
-          />
+          {shot.video ? (
+            <video
+              class="gallery__img"
+              src={shot.video}
+              poster={shot.poster || shot.src}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label={shot.title}
+            ></video>
+          ) : (
+            <img
+              class="gallery__img"
+              src={shot.src}
+              alt={shot.title}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <div class="gallery__shade" aria-hidden="true"></div>
           <div class="gallery__meta">
             <p class="gallery__act">{shot.act}</p>

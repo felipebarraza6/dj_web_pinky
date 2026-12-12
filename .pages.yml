@@ -110,6 +110,14 @@ content:
           - name: src
             label: Foto
             type: image
+          - name: video
+            label: Video (opcional; si se carga, se muestra en vez de la foto)
+            type: file
+            options:
+              extensions: [mp4, webm]
+          - name: poster
+            label: Imagen mientras carga el video (opcional)
+            type: image
           - name: span
             label: Ancho en la grilla (1 = normal, 2 = ancha)
             type: number

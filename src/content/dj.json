@@ -73,13 +73,15 @@
     {
       "title": "amplificación para bandas en vivo",
       "act": "afterhours",
-      "src": "/media/gallery/live-band.jpg",
+      "src": "/media/gallery/bandas-en-vivo.jpg",
       "span": 1
     },
     {
       "title": "Energía de pista",
       "act": "afterhours",
       "src": "/media/gallery/crowd-energy.jpg",
+      "video": "/media/video/energia-pista.mp4",
+      "poster": "/media/gallery/energia-pista-poster.jpg",
       "span": 2
     }
   ],
