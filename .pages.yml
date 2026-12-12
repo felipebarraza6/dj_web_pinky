@@ -199,6 +199,9 @@ content:
           - name: mixes
             label: Instagram de mixes
             type: string
+          - name: facebook
+            label: Facebook
+            type: string
       - name: tracks
         label: Cinta de géneros (texto que se desliza)
         type: string

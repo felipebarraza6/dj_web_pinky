@@ -1,0 +1,66 @@
+---
+import { dj } from '../data/dj';
+---
+
+<div class="social-links">
+  {
+    dj.socials.facebook && (
+      <a
+        class="social-links__item"
+        href={dj.socials.facebook}
+        target="_blank"
+        rel="noopener"
+        aria-label="Facebook de DJ Ñanky"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z" />
+        </svg>
+      </a>
+    )
+  }
+  {
+    dj.socials.mixes && (
+      <a
+        class="social-links__item"
+        href={dj.socials.mixes}
+        target="_blank"
+        rel="noopener"
+        aria-label="Instagram de DJ Ñanky"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" />
+          <circle cx="12" cy="12" r="3.8" />
+          <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    )
+  }
+</div>
+
+<style>
+  .social-links {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+  }
+
+  .social-links__item {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0 !important;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--accent) !important;
+    background: color-mix(in oklab, var(--bg-deep) 55%, transparent);
+    transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+
+  .social-links__item:hover {
+    color: var(--fg) !important;
+    border-color: color-mix(in oklab, var(--accent) 55%, var(--border));
+    background: var(--accent-soft);
+  }
+</style>

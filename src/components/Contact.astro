@@ -1,5 +1,6 @@
 ---
 import { dj } from '../data/dj';
+import SocialLinks from './SocialLinks.astro';
 ---
 
 <section class="contact section" id="contacto" data-act-section="afterhours">
@@ -30,6 +31,7 @@ import { dj } from '../data/dj';
         <a class="btn btn--ghost" href={`mailto:${dj.email}`}>{dj.email}</a>
       </div>
     </form>
+    <SocialLinks />
   </div>
 </section>
 
