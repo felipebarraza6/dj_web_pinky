@@ -1,0 +1,200 @@
+# Pages CMS — https://app.pagescms.org
+media:
+  input: public/media
+  output: /media
+
+content:
+  - name: sitio
+    label: Contenido de la web
+    type: file
+    path: src/content/dj.json
+    format: json
+    fields:
+      - name: brand
+        label: Marca (nombre en menú y pie)
+        type: string
+      - name: tagline
+        label: Eslogan
+        type: string
+      - name: heroEyebrow
+        label: Portada · texto pequeño superior
+        type: string
+      - name: heroTitle
+        label: Portada · título
+        type: string
+      - name: heroLead
+        label: Portada · descripción
+        type: text
+      - name: ctaPrimary
+        label: Botón principal
+        type: string
+      - name: ctaSecondary
+        label: Botón secundario
+        type: string
+      - name: heroMedia
+        label: Portada · imagen y video de fondo
+        type: object
+        fields:
+          - name: image
+            label: Imagen de portada
+            type: image
+          - name: video
+            label: Video de portada
+            type: file
+            options:
+              extensions: [mp4, webm]
+      - name: aboutLabel
+        label: Sobre mí · texto pequeño
+        type: string
+      - name: aboutName
+        label: Sobre mí · nombre
+        type: string
+      - name: aboutBio
+        label: Sobre mí · párrafos
+        type: text
+        list: true
+      - name: stats
+        label: Sobre mí · cifras
+        type: object
+        list:
+          collapsible:
+            summary: '{value} {label}'
+        fields:
+          - name: value
+            label: Cifra
+            type: string
+          - name: label
+            label: Descripción
+            type: string
+      - name: gearLabel
+        label: Equipo · texto pequeño
+        type: string
+      - name: gearTitle
+        label: Equipo · título
+        type: string
+      - name: gear
+        label: Equipo · servicios
+        type: object
+        list:
+          collapsible:
+            summary: '{name}'
+        fields:
+          - name: name
+            label: Nombre
+            type: string
+          - name: description
+            label: Descripción
+            type: text
+      - name: galleryLabel
+        label: Galería · texto pequeño
+        type: string
+      - name: galleryTitle
+        label: Galería · título
+        type: string
+      - name: galleryLead
+        label: Galería · bajada
+        type: text
+      - name: gallery
+        label: Galería · fotos
+        type: object
+        list:
+          collapsible:
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Título de la foto
+            type: string
+          - name: act
+            label: Etiqueta interna
+            type: string
+          - name: src
+            label: Foto
+            type: image
+          - name: span
+            label: Ancho en la grilla (1 = normal, 2 = ancha)
+            type: number
+            default: 1
+      - name: videosLabel
+        label: Videos · texto pequeño
+        type: string
+      - name: videosTitle
+        label: Videos · título
+        type: string
+      - name: videosLead
+        label: Videos · bajada
+        type: text
+      - name: videos
+        label: Videos
+        type: object
+        list:
+          collapsible:
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Título del video
+            type: string
+          - name: src
+            label: Archivo de video
+            type: file
+            options:
+              extensions: [mp4, webm]
+          - name: poster
+            label: Imagen de portada del video
+            type: image
+      - name: zonesLabel
+        label: Dónde toco · texto pequeño
+        type: string
+      - name: zonesTitle
+        label: Dónde toco · título
+        type: string
+      - name: zonesLead
+        label: Dónde toco · bajada
+        type: text
+      - name: zones
+        label: Dónde toco · tipos de evento
+        type: object
+        list:
+          collapsible:
+            summary: '{name}'
+        fields:
+          - name: name
+            label: Nombre
+            type: string
+          - name: description
+            label: Descripción
+            type: text
+      - name: contactLabel
+        label: Contacto · texto pequeño
+        type: string
+      - name: contactTitle
+        label: Contacto · título
+        type: string
+      - name: contactLead
+        label: Contacto · bajada
+        type: text
+      - name: email
+        label: Correo de contacto
+        type: string
+      - name: whatsappLabel
+        label: Texto del botón de WhatsApp
+        type: string
+      - name: whatsappUrl
+        label: Enlace de WhatsApp (https://wa.me/56912345678)
+        type: string
+      - name: socials
+        label: Redes sociales
+        type: object
+        fields:
+          - name: instagram
+            label: Instagram
+            type: string
+          - name: mixes
+            label: Instagram de mixes
+            type: string
+      - name: tracks
+        label: Cinta de géneros (texto que se desliza)
+        type: string
+        list: true
+      - name: footerNote
+        label: Nota del pie de página
+        type: string
