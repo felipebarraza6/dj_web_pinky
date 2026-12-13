@@ -59,6 +59,16 @@
 
 html {
   scroll-behavior: auto;
+  --nav-h: 4.4rem;
+}
+
+/* Al saltar a una sección, deja libre el header fijo */
+section[id] {
+  scroll-margin-top: var(--nav-h);
+}
+
+html.menu-open {
+  overflow: hidden;
 }
 
 html.lenis,
@@ -303,7 +313,6 @@ img {
 .reveal {
   opacity: 0;
   transform: translateY(28px);
-  will-change: transform, opacity;
 }
 
 .marquee {
@@ -358,5 +367,16 @@ img {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .btn,
+  .btn:hover {
+    transition-duration: 0.01ms;
+    transform: none;
+  }
+
+  .gallery__img,
+  .gallery__card:hover .gallery__img {
+    transition: none;
   }
 }

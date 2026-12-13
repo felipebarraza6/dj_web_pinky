@@ -1,29 +1,71 @@
 ---
 import { dj } from '../data/dj';
+
+// heroLead sigue siendo UN solo texto editable en el CMS. En móvil se parte por comas:
+// primera frase destacada, servicios como etiquetas y el cierre ("o lo que usted necesita…") al final.
+const parts = dj.heroLead
+  .split(',')
+  .map((s: string) => s.trim())
+  .filter(Boolean);
+const structured = parts.length >= 4;
+const intro = structured ? parts[0] : '';
+const last = parts[parts.length - 1] ?? '';
+const hasOutro = structured && /^o\s/i.test(last);
+const outro = hasOutro ? last : '';
+const tags = structured ? parts.slice(1, hasOutro ? -1 : undefined) : [];
+const pic = dj.heroMedia.pic;
 ---
 
 <section class="hero" id="inicio" data-act-section="sunset">
   <div class="hero__media" aria-hidden="true">
     <video
       class="hero__video"
-      autoplay
+      data-hero-video
+      data-src={dj.heroMedia.video}
       muted
       loop
       playsinline
+      preload="none"
       poster={dj.heroMedia.image}
-    >
-      <source src={dj.heroMedia.video} type="video/mp4" />
-    </video>
-    <img class="hero__fallback" src={dj.heroMedia.image} alt="" />
+    ></video>
+    <picture>
+      {
+        pic.srcset && (
+          <source type="image/webp" srcset={pic.srcset} sizes="100vw" />
+        )
+      }
+      <img
+        class="hero__fallback"
+        src={dj.heroMedia.image}
+        alt=""
+        width={pic.width}
+        height={pic.height}
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
     <div class="hero__veil"></div>
   </div>
 
   <div class="hero__inner section">
     <div class="hero__copy">
-      <p class="section__label reveal">{dj.heroEyebrow}</p>
-      <h1 class="hero__title font-display reveal">{dj.heroTitle}</h1>
-      <p class="hero__lead reveal">{dj.heroLead}</p>
-      <div class="hero__actions reveal">
+      <p class="section__label hero-in" style="--d:0">{dj.heroEyebrow}</p>
+      <h1 class="hero__title font-display hero-in" style="--d:1">{dj.heroTitle}</h1>
+      <p class={'hero__lead hero-in' + (structured ? ' hero__lead--full' : '')} style="--d:2">{dj.heroLead}</p>
+      {
+        structured && (
+          <div class="hero__lead-mobile hero-in" style="--d:2">
+            <p class="hero__intro">{intro}</p>
+            <ul class="hero__tags">
+              {tags.map((t: string) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+            {outro && <p class="hero__outro">{outro}</p>}
+          </div>
+        )
+      }
+      <div class="hero__actions hero-in" style="--d:3">
         <a class="btn btn--primary" href="#contacto">{dj.ctaPrimary} →</a>
         <a class="btn btn--ghost" href="#reel">{dj.ctaSecondary}</a>
       </div>
@@ -61,8 +103,15 @@ import { dj } from '../data/dj';
     z-index: 0;
   }
 
+  /* El video aparece con un fundido cuando ya está reproduciendo (la foto queda debajo como póster) */
   .hero__video {
     z-index: 1;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+
+  .hero__video.is-playing {
+    opacity: 1;
   }
 
   /* Veil limpio: scrim fuerte detrás del copy, video sigue full-bleed */
@@ -119,9 +168,94 @@ import { dj } from '../data/dj';
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
   }
 
+  /* Versión móvil del texto: frase corta + etiquetas */
+  .hero__lead-mobile {
+    display: none;
+    margin: 0 0 1.25rem;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .hero__intro {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--fg);
+  }
+
+  .hero__intro::first-letter,
+  .hero__outro::first-letter {
+    text-transform: uppercase;
+  }
+
+  .hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 0.85rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__tags li {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--bg-deep) 55%, transparent);
+    backdrop-filter: blur(6px);
+    font-size: 0.8rem;
+    line-height: 1.25;
+    color: color-mix(in oklab, var(--fg) 94%, transparent);
+    text-shadow: none;
+  }
+
+  .hero__outro {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--fg-muted);
+  }
+
+  @media (max-width: 719px) {
+    .hero__lead--full {
+      display: none;
+    }
+
+    .hero__lead-mobile {
+      display: block;
+    }
+  }
+
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
+  }
+
+  /* Entrada escalonada (CSS puro: sin parpadeo, no depende de JS) */
+  .hero-in {
+    animation: hero-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.1s + var(--d, 0) * 0.11s);
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-in {
+      animation: none;
+    }
+
+    .hero__video {
+      display: none;
+    }
   }
 </style>

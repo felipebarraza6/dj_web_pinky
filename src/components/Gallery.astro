@@ -17,23 +17,34 @@ import { dj } from '../data/dj';
           {shot.video ? (
             <video
               class="gallery__img"
-              src={shot.video}
+              data-lazy-video
+              data-src={shot.video}
               poster={shot.poster || shot.src}
-              autoplay
               muted
               loop
               playsinline
-              preload="metadata"
+              preload="none"
               aria-label={shot.title}
             ></video>
           ) : (
-            <img
-              class="gallery__img"
-              src={shot.src}
-              alt={shot.title}
-              loading="lazy"
-              decoding="async"
-            />
+            <picture>
+              {shot.pic.srcset && (
+                <source
+                  type="image/webp"
+                  srcset={shot.pic.srcset}
+                  sizes={shot.span === 2 ? '(min-width: 1100px) 66vw, (min-width: 720px) 100vw, 100vw' : '(min-width: 1100px) 33vw, (min-width: 720px) 50vw, 100vw'}
+                />
+              )}
+              <img
+                class="gallery__img"
+                src={shot.src}
+                alt={shot.title}
+                width={shot.pic.width}
+                height={shot.pic.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
           )}
           <div class="gallery__shade" aria-hidden="true"></div>
           <div class="gallery__meta">
@@ -74,6 +85,10 @@ import { dj } from '../data/dj';
     transform: scale(1.04);
     filter: saturate(1.08) contrast(1.04) brightness(0.95);
     transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  }
+
+  .gallery__card:active .gallery__img {
+    transform: scale(1.06);
   }
 
   .gallery__card:hover .gallery__img {

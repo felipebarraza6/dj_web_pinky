@@ -52,7 +52,13 @@ import SocialLinks from './SocialLinks.astro';
   .footer__cols {
     display: grid;
     gap: 1.5rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 520px) {
+    .footer__cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   .footer__cols h3 {
@@ -64,9 +70,11 @@ import SocialLinks from './SocialLinks.astro';
   }
 
   .footer__cols a {
-    display: block;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    overflow-wrap: anywhere;
     color: var(--fg-muted);
-    margin-bottom: 0.45rem;
     transition: color 0.25s ease;
   }
 

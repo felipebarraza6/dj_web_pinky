@@ -40,7 +40,36 @@ const links = [
   </nav>
 
   <a class="nav__cta btn btn--primary" href="#contacto">{dj.ctaPrimary}</a>
+
+  <button
+    class="nav__toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="menu-movil"
+    aria-label="Abrir menú"
+    data-menu-toggle
+  >
+    <span class="nav__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
 </header>
+
+<div class="menu" id="menu-movil" data-menu inert>
+  <div class="menu__backdrop" data-menu-close></div>
+  <nav class="menu__panel" aria-label="Menú móvil">
+    <ul class="menu__list">
+      {
+        links.map((link, i) => (
+          <li style={'--i:' + i}>
+            <a class="menu__link" href={link.href} data-menu-close>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <a class="menu__cta btn btn--primary" href="#contacto" data-menu-close>{dj.ctaPrimary} →</a>
+  </nav>
+</div>
 
 <style>
   .nav {
@@ -60,7 +89,12 @@ const links = [
     transition: border-color 0.4s ease, background 0.4s ease;
   }
 
-  .nav.is-scrolled {
+  :global(html.menu-open) .nav {
+    z-index: 60;
+  }
+
+  .nav.is-scrolled,
+  :global(html.menu-open) .nav {
     border-bottom-color: var(--border);
     background: color-mix(in oklab, var(--bg-deep) 72%, transparent);
   }
@@ -69,6 +103,7 @@ const links = [
     display: inline-flex;
     align-items: center;
     gap: 0.65rem;
+    min-height: 2.75rem;
   }
 
   .nav__mark {
@@ -95,6 +130,9 @@ const links = [
   }
 
   .nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     padding: 0.4rem 0.75rem;
     border-radius: 999px;
     font-size: 0.8rem;
@@ -110,9 +148,158 @@ const links = [
 
   .nav__cta {
     display: none;
-    min-height: 2.35rem;
+    min-height: 2.75rem;
     padding: 0.5rem 1rem;
     font-size: 0.8rem;
+  }
+
+  /* Botón hamburguesa (solo móvil / tablet) */
+  .nav__toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.4rem;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--bg-deep) 55%, transparent);
+    color: var(--fg);
+    cursor: pointer;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .nav__toggle:active {
+    background: var(--accent-soft);
+  }
+
+  .nav__toggle:focus-visible,
+  .menu a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .nav__bars {
+    position: relative;
+    width: 1.25rem;
+    height: 0.95rem;
+  }
+
+  .nav__bars i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav__bars i:nth-child(1) { top: 0; }
+  .nav__bars i:nth-child(2) { top: 50%; margin-top: -1px; }
+  .nav__bars i:nth-child(3) { top: 100%; margin-top: -2px; }
+
+  .nav__toggle[aria-expanded='true'] .nav__bars i:nth-child(1) {
+    top: 50%;
+    margin-top: -1px;
+    transform: rotate(45deg);
+  }
+
+  .nav__toggle[aria-expanded='true'] .nav__bars i:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav__toggle[aria-expanded='true'] .nav__bars i:nth-child(3) {
+    top: 50%;
+    margin-top: -1px;
+    transform: rotate(-45deg);
+  }
+
+  /* Panel del menú móvil (hermano del header: backdrop-filter del header rompería position: fixed) */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 0.4s;
+  }
+
+  .menu.is-open {
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .menu__backdrop {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in oklab, var(--bg-deep) 70%, transparent);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .menu.is-open .menu__backdrop {
+    opacity: 1;
+  }
+
+  .menu__panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 4.75rem clamp(1rem, 3vw, 2.5rem) 1.5rem;
+    background: color-mix(in oklab, var(--bg-deep) 94%, var(--accent) 6%);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0 0 1.5rem 1.5rem;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    transform: translateY(-1.25rem);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+
+  .menu.is-open .menu__panel {
+    transform: none;
+    opacity: 1;
+  }
+
+  .menu__list {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+  }
+
+  .menu__list li {
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu.is-open .menu__list li {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(60ms + var(--i) * 45ms);
+  }
+
+  .menu__link {
+    display: flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0 0.25rem;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .menu__link:active {
+    color: var(--accent);
+  }
+
+  .menu__cta {
+    width: 100%;
   }
 
   @media (min-width: 900px) {
@@ -123,5 +310,25 @@ const links = [
     .nav__cta {
       display: inline-flex;
     }
+
+    .nav__toggle,
+    .menu {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu,
+    .menu__backdrop,
+    .menu__panel,
+    .menu__list li,
+    .nav__bars i {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
   }
 </style>
+
+<script>
+  import '../scripts/nav-menu.ts';
+</script>

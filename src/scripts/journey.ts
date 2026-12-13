@@ -130,19 +130,22 @@ function applyActMix(t: number) {
   root.style.setProperty('--act-progress', String(clamped / 2));
 }
 
+/** Reveals: una sola vez, 0.65 s, con un leve escalonado entre elementos que entran juntos. */
 function initReveals() {
-  gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => {
-    gsap.to(el, {
-      opacity: 1,
-      y: 0,
-      duration: 1,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 88%',
-        toggleActions: 'play none none reverse',
-      },
-    });
+  ScrollTrigger.batch('.reveal', {
+    start: 'top 90%',
+    once: true,
+    interval: 0.08,
+    batchMax: 6,
+    onEnter: (batch) =>
+      gsap.to(batch, {
+        opacity: 1,
+        y: 0,
+        duration: 0.65,
+        ease: 'power3.out',
+        stagger: 0.08,
+        overwrite: true,
+      }),
   });
 }
 
@@ -184,39 +187,126 @@ function initNav() {
   });
 }
 
+/** Enlaces internos (#sección): scroll suave con Lenis; el desplazamiento por el header sale del scroll-margin-top de cada sección. */
+function initAnchors(lenis: Lenis | null) {
+  const go = (target: Element, immediate = false) => {
+    if (lenis) {
+      lenis.start();
+      lenis.scrollTo(target as HTMLElement, {
+        duration: 1.15,
+        immediate,
+        easing: (t: number) => 1 - Math.pow(1 - t, 4),
+      });
+    } else {
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+  };
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute('href');
+    if (!hash || hash === '#') return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    e.preventDefault();
+    go(target);
+    history.pushState(null, '', hash);
+  });
+
+  // Entrada directa con #hash en la URL
+  if (location.hash) {
+    const target = document.querySelector(location.hash);
+    if (target) {
+      window.addEventListener('load', () => go(target, true), { once: true });
+    }
+  }
+}
+
+/** Videos: se cargan tarde y solo se reproducen mientras se ven; con movimiento reducido quedan en el póster. */
+function initMedia(reduced: boolean) {
+  const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+  const still = reduced || saveData;
+  const afterLoad = (fn: () => void) => {
+    if (document.readyState === 'complete') fn();
+    else window.addEventListener('load', fn, { once: true });
+  };
+
+  const hero = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  if (hero && !still) {
+    afterLoad(() => {
+      hero.addEventListener('playing', () => hero.classList.add('is-playing'), { once: true });
+      hero.src = hero.dataset.src ?? '';
+      hero.play().catch(() => {});
+    });
+  }
+
+  const lazy = document.querySelectorAll<HTMLVideoElement>('[data-lazy-video]');
+  if (still || !('IntersectionObserver' in window)) {
+    // Póster fijo + controles: el visitante decide si lo reproduce (no se descarga hasta que le da play).
+    lazy.forEach((v) => {
+      v.src = v.dataset.src ?? '';
+      v.controls = true;
+    });
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const v = entry.target as HTMLVideoElement;
+        if (entry.isIntersecting) {
+          if (!v.getAttribute('src')) v.src = v.dataset.src ?? '';
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+    },
+    { rootMargin: '120px 0px', threshold: 0.15 },
+  );
+  lazy.forEach((v) => io.observe(v));
+}
+
 export function initJourney() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lenis: Lenis | null = null;
 
   if (!reduced) {
-    const lenis = new Lenis({
+    lenis = new Lenis({
       duration: 1.05,
       smoothWheel: true,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
+      lenis?.raf(time * 1000);
     });
     gsap.ticker.lagSmoothing(0);
   }
 
-  // Color morph on scroll (no HUD)
-  const proxy = { t: 0 };
+  // El menú móvil abierto bloquea el scroll de fondo
+  window.addEventListener('nav:menu', ((e: CustomEvent<{ open: boolean }>) => {
+    if (!lenis) return;
+    if (e.detail.open) lenis.stop();
+    else lenis.start();
+  }) as EventListener);
+
+  // Color morph on scroll (no HUD); con movimiento reducido se queda en el primer acto
   applyActMix(0);
-
-  gsap.to(proxy, {
-    t: 2,
-    ease: 'none',
-    scrollTrigger: {
-      trigger: document.body,
-      start: 'top top',
-      end: 'bottom bottom',
-      scrub: 1.1,
-      onUpdate: () => applyActMix(proxy.t),
-    },
-  });
-
   if (!reduced) {
+    const proxy = { t: 0 };
+    gsap.to(proxy, {
+      t: 2,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: document.body,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 1.1,
+        onUpdate: () => applyActMix(proxy.t),
+      },
+    });
     initReveals();
     initOrbs();
   } else {
@@ -227,12 +317,6 @@ export function initJourney() {
   }
 
   initNav();
-
-  gsap.from('.hero__title', {
-    y: 40,
-    opacity: 0,
-    duration: 0.9,
-    ease: 'power4.out',
-    delay: 0.05,
-  });
+  initAnchors(lenis);
+  initMedia(reduced);
 }
